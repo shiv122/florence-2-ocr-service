@@ -1,0 +1,13 @@
+# Florence-2's remote code (trust_remote_code) BREAKS on transformers >= 4.50
+# (loses GenerationMixin -> "_supports_sdpa" / "Unrecognized configuration"
+# errors). Pin to the last known-good release. Do not bump without testing.
+transformers==4.49.0
+# DaViT vision backbone in Florence-2's remote code needs timm + einops.
+timm
+einops
+pillow
+fastapi
+uvicorn[standard]
+httpx
+# torch is provided by the base image (pytorch/pytorch). Do not reinstall it
+# here or you risk a CUDA mismatch with the base.
